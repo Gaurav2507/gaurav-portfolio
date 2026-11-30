@@ -30,6 +30,14 @@
     document.querySelector('a[href="#resume"]').parentElement.remove();
   }
 
+  // Open-to-work banner
+  if (data.openToWork && data.openToWork.roles) {
+    const parts = ["Open to " + data.openToWork.roles];
+    if (data.openToWork.availability) parts.push(data.openToWork.availability);
+    $("#openText").textContent = parts.join(" · ");
+    $("#openBanner").hidden = false;
+  }
+
   // Stats
   (data.stats || []).forEach((st) => {
     const d = el("div", "stat");

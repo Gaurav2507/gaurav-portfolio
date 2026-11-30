@@ -6,6 +6,10 @@ window.PORTFOLIO = {
   shortName: "Gaurav",
   role: "Full-Stack Engineer · React, Next.js, Node.js & Gen AI",
   location: "India",
+  openToWork: {
+    roles: "Senior Frontend, Full-Stack & Lead roles",
+    availability: "", // e.g. "Notice period: 30 days" or "Available immediately" (empty hides it)
+  },
   tagline:
     "I build React and Next.js frontends, Node.js and FastAPI backends on PostgreSQL, and Gen AI workflows that real teams rely on every day.",
   about: [
