@@ -88,7 +88,7 @@
   function link(href, text, cls) {
     const a = el("a", cls || null, text);
     a.href = href;
-    if (!href.startsWith("mailto:")) {
+    if (!/^(mailto|tel):/.test(href)) {
       a.target = "_blank";
       a.rel = "noopener";
     }
@@ -97,7 +97,18 @@
 
   // Contact
   const c = $("#contactLinks");
+  const details = el("ul", "contact-details");
+  const addDetail = (label, href, text) => {
+    const li = el("li");
+    li.appendChild(el("span", "contact-label", label));
+    li.appendChild(link(href, text));
+    details.appendChild(li);
+  };
+  if (data.links.email) addDetail("Email", `mailto:${data.links.email}`, data.links.email);
+  if (data.links.phone) addDetail("Phone", `tel:${data.links.phone.replace(/[^+\d]/g, "")}`, data.links.phone);
+  if (details.children.length) c.before(details);
   if (data.links.email) c.appendChild(link(`mailto:${data.links.email}`, "Email me", "btn primary"));
+  if (data.links.phone) c.appendChild(link(`tel:${data.links.phone.replace(/[^+\d]/g, "")}`, "Call me", "btn"));
   if (data.links.linkedin) c.appendChild(link(data.links.linkedin, "LinkedIn", "btn"));
   if (data.links.github) c.appendChild(link(data.links.github, "GitHub", "btn"));
 

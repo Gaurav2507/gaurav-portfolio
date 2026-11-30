@@ -24,6 +24,7 @@ window.PORTFOLIO = {
 
   links: {
     email: "rgy.cse.25@gmail.com",
+    phone: "+91-7376213117",
     github: "https://github.com/Gaurav2507",
     linkedin: "", // add your LinkedIn profile URL to show a LinkedIn button
   },

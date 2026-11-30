@@ -136,3 +136,8 @@ a { color: inherit; }
 .muted { color: var(--muted); }
 .edu .timeline-head { margin-bottom: 4px; }
 @media (min-width: 720px) { .projects-grid { grid-template-columns: repeat(2, 1fr); } }
+.contact-details { list-style: none; margin-top: 20px; display: grid; gap: 8px; }
+.contact-details li { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
+.contact-label { width: 56px; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.contact-details a { color: var(--accent); font-weight: 600; font-size: 1.05rem; text-decoration: none; word-break: break-all; }
+.contact-details a:hover { text-decoration: underline; }
