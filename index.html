@@ -70,15 +70,18 @@
             <span class="open-dot" aria-hidden="true"></span>
             <span id="openText"></span>
           </a>
-          <p class="eyebrow" data-bind="location"></p>
           <h1>Hi, I'm <span class="accent" data-bind="shortName"></span>.</h1>
           <h2 class="role" data-bind="role"></h2>
           <p class="lead" data-bind="tagline"></p>
+          <p class="companies" id="companies"></p>
           <dl id="stats" class="stats"></dl>
           <div class="cta">
-            <a class="btn primary" href="#projects">View my work</a>
+            <a class="btn primary btn-icon" id="resumeBtn" download hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>
+              Download resume
+            </a>
+            <a class="btn" href="#projects">View my work</a>
             <a class="btn" href="#contact">Get in touch</a>
-            <a class="btn" id="resumeBtn" target="_blank" rel="noopener" hidden>Resume</a>
           </div>
         </div>
       </div>
@@ -109,7 +112,8 @@
 
     <section id="skills" class="section container">
       <h3 class="section-title">Skills</h3>
-      <div id="skillsGrid" class="skills-grid"></div>
+      <ul id="coreSkills" class="core-skills" aria-label="Core stack"></ul>
+      <dl id="skillsGrid" class="skills-list"></dl>
     </section>
 
     <section id="experience" class="section container">

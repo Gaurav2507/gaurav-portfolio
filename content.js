@@ -33,6 +33,9 @@ window.PORTFOLIO = {
     linkedin: "https://www.linkedin.com/in/gaurav-yadav-661548179/",
   },
 
+  // Shown prominently at the top of the Skills section
+  coreSkills: ["React", "Next.js", "TypeScript", "Node.js", "FastAPI", "PostgreSQL", "Gen AI (LLM agents, RAG)"],
+
   skills: {
     Languages: ["JavaScript", "TypeScript", "Python", "SQL"],
     Frontend: ["React", "Redux", "Next.js", "React Native", "HTML5 / CSS3", "Tailwind CSS", "Accessibility (ARIA, WCAG)", "Lighthouse"],
@@ -51,10 +54,10 @@ window.PORTFOLIO = {
         "Founding engineer on Settlemed, a healthcare claims platform for 20+ hospitals under PMJAY compliance. I lead 5+ engineers: I break down requirements, review PRs, mentor juniors and own CI/CD (auto-deploy to staging and production).",
         "Designed the relational schema and 40+ REST APIs (Node.js/Express, FastAPI) with JWT auth, OTP MFA and role-based access for hospital, admin and operator roles.",
         "Cut latency of the core case-details query by 67% by consolidating multi-table fetches into joins and indexing hot columns, serving 1000+ daily users.",
+        "Led delivery of a Gen AI claims-assessment workflow and 3 React Native apps for hospital sub-admins.",
         "Led the MySQL → Supabase (PostgreSQL) migration to support AI workflows, owning the schema, constraints and data migration.",
         "Architected the React, Redux, Next.js and TypeScript frontend, built accessible components (ARIA, keyboard navigation, WCAG-aligned) and profiled performance with Lighthouse and React DevTools.",
         "Built Firebase push notifications for web and mobile, and a real-time case chat on Socket.io for hospital users and the command-centre team.",
-        "Led delivery of a Gen AI claims-assessment workflow and 3 React Native apps for hospital sub-admins.",
       ],
     },
     {
