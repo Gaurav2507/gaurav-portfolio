@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gen AI Claims Assessment — Case Study</title>
+  <meta name="description" content="How Gaurav Kumar Yadav built an AI-assisted claims-assessment pipeline with a human in the loop for a healthcare claims platform." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%234f46e5'/><text x='50' y='68' font-size='56' text-anchor='middle' fill='white' font-family='Arial'>G</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    try {
+      var t = localStorage.getItem("theme");
+      if (t) document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo" aria-label="Back to home">G</a>
+      <nav aria-label="Case study" style="margin-left:auto">
+        <ul class="nav-links">
+          <li><a href="index.html#projects">← All projects</a></li>
+        </ul>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle colour theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="cs">
+    <section class="container cs-hero">
+      <p class="eyebrow">Case study · Healthcare · Gen AI</p>
+      <h1>AI-assisted claims assessment, with doctors in the loop</h1>
+      <p class="lead">
+        An LLM pipeline that reads a hospital claim's case details and medical documents, and recommends
+        whether to <strong>verify</strong>, <strong>hold</strong> or <strong>reject</strong> it. Doctors review
+        every rejection, and their decisions feed back into the system.
+      </p>
+
+      <dl class="cs-facts">
+        <div><dt>Product</dt><dd>Settlemed: claims platform for 20+ hospitals (PMJAY)</dd></div>
+        <div><dt>My role</dt><dd>Team lead (5 engineers) · orchestrator · prompts · frontend</dd></div>
+        <div><dt>Company</dt><dd>Immabeme Solutions · 2024 – present</dd></div>
+        <div><dt>Stack</dt><dd>React, Redux, TypeScript, Node.js, FastAPI, PostgreSQL, Redis, object storage, LLM agents, MCP, RAG</dd></div>
+      </dl>
+    </section>
+
+    <section class="container cs-section">
+      <h2 class="section-title">The problem</h2>
+      <p>
+        Hospitals submit insurance claims under a government health scheme. Every claim comes with structured
+        case information (patient, hospital, doctor, admission) and a bundle of supporting documents:
+        scanned PDFs, phone photos and reports of very mixed quality.
+      </p>
+      <p>
+        Checking each claim by hand against coverage rules is slow and repetitive, and it doesn't scale as more
+        hospitals join. The goal was to let AI do the first-pass assessment while keeping medical professionals
+        firmly in control of any rejection.
+      </p>
+    </section>
+
+    <section class="container cs-section">
+      <h2 class="section-title">How it works</h2>
+      <p class="muted">A simplified view of the pipeline. Internal details are left out.</p>
+
+      <ol class="flow" aria-label="Pipeline stages">
+        <li class="stage">
+          <span class="stage-num">1</span>
+          <div class="stage-body">
+            <h3>Intake</h3>
+            <div class="nodes">
+              <div class="node">Hospital portal</div>
+              <span class="arrow" aria-hidden="true"></span>
+              <div class="node">Claims API</div>
+              <span class="arrow" aria-hidden="true"></span>
+              <div class="node node-data">Case database</div>
+            </div>
+            <div class="nodes">
+              <div class="node">Medical documents</div>
+              <span class="arrow" aria-hidden="true"></span>
+              <div class="node">Resumable upload</div>
+              <span class="arrow" aria-hidden="true"></span>
+              <div class="node node-store">Staging storage</div>
+            </div>
+            <p>Case details are saved through the API, and documents upload separately to staging storage so large files never block the form.</p>
+          </div>
+        </li>
+
+        <li class="stage">
+          <span class="stage-num">2</span>
+          <div class="stage-body">
+            <h3>Preprocessing</h3>
+            <div class="nodes">
+              <div class="node">Clean &amp; denoise</div>
+              <span class="arrow" aria-hidden="true"></span>
+              <div class="node">Classify by document type</div>
+              <span class="arrow" aria-hidden="true"></span>
+              <div class="node">Compress</div>
+              <span class="arrow" aria-hidden="true"></span>
+              <div class="node node-store">Processed storage</div>
+            </div>
+            <p>Raw scans and photos are cleaned up and sorted (for example consultation notes, lab reports, imaging) so the AI reads consistent, organised input.</p>
+          </div>
+        </li>
+
+        <li class="stage stage-mine">
+          <span class="stage-num">3</span>
+          <div class="stage-body">
+            <h3>Orchestration <span class="tag">Built by me</span></h3>
+            <div class="nodes">
+              <div class="node node-accent">Pipeline orchestrator</div>
+              <span class="arrow" aria-hidden="true"></span>
+              <div class="node-group">
+                <div class="node node-data">Fetch case data</div>
+                <div class="node node-store">Fetch processed documents</div>
+              </div>
+            </div>
+            <p>When preprocessing finishes, the orchestrator starts the assessment. It gathers the case data and the organised documents in parallel and hands them to the agents.</p>
+          </div>
+        </li>
+
+        <li class="stage">
+          <span class="stage-num">4</span>
+          <div class="stage-body">
+            <h3>Two-stage AI assessment</h3>
+            <div class="nodes">
+              <div class="node node-ai">Agent 1<small>Assessment</small></div>
+              <span class="arrow" aria-hidden="true"></span>
+              <div class="node node-ai">Agent 2<small>Validation &amp; decision · MCP tools, RAG, rules</small></div>
+              <span class="arrow" aria-hidden="true"></span>
+              <div class="decision">
+                <span class="pill ok">VERIFY</span>
+                <span class="pill hold">HOLD</span>
+                <span class="pill no">REJECT</span>
+              </div>
+            </div>
+            <p>The first agent assesses the case. The second validates it against coverage rules using tools and retrieved context, and returns one of three decisions. Audit records are cached by case ID so screens load without extra database round trips.</p>
+          </div>
+        </li>
+
+        <li class="stage stage-mine">
+          <span class="stage-num">5</span>
+          <div class="stage-body">
+            <h3>Humans in the loop <span class="tag">Frontend by me</span></h3>
+            <div class="nodes">
+              <div class="node">AI-rejected cases</div>
+              <span class="arrow" aria-hidden="true"></span>
+              <div class="node node-accent">Doctor review panel</div>
+              <span class="arrow" aria-hidden="true"></span>
+              <div class="node">Decision stored &amp; fed back to the agent</div>
+            </div>
+            <p>No claim is rejected by AI alone. Doctors review every AI rejection, and their decisions are stored and given back to the agent as context. Finished cases are closed and temporary files cleaned up.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="container cs-section">
+      <h2 class="section-title">What I did</h2>
+      <div class="cs-grid">
+        <article class="card">
+          <h3>Led the team</h3>
+          <p>Led the 5-person team that built the pipeline: broke the work into tasks, reviewed code and kept delivery on track.</p>
+        </article>
+        <article class="card">
+          <h3>Built the orchestrator</h3>
+          <p>Built the component that starts each assessment once preprocessing completes, gathers case data and documents, and runs the agents.</p>
+        </article>
+        <article class="card">
+          <h3>Worked on the prompts</h3>
+          <p>Worked on the agent prompts that steer how cases are assessed and how decisions are reached.</p>
+        </article>
+        <article class="card">
+          <h3>Designed the frontend flow</h3>
+          <p>Designed the complete frontend flow: the screens and pop-ups driven by preprocessing and agent responses, and the doctor review panel.</p>
+        </article>
+        <article class="card">
+          <h3>Contributed to preprocessing</h3>
+          <p>Contributed to the document preprocessing that cleans, classifies and organises uploads before the AI sees them.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="container cs-section">
+      <h2 class="section-title">Design choices</h2>
+      <ul class="cs-list">
+        <li><strong>Event-driven start.</strong> Assessment begins only once documents are fully processed, so the agents never work from half-ready input.</li>
+        <li><strong>Two agents, not one.</strong> Separating assessment from validation and decision keeps each step focused and easier to check.</li>
+        <li><strong>Three outcomes, not two.</strong> HOLD gives a safe middle ground when information is missing, instead of forcing a yes or no.</li>
+        <li><strong>Doctors own rejections.</strong> AI rejections always go to a doctor, and their calls feed back into future assessments.</li>
+        <li><strong>Separate staging and processed storage.</strong> Raw uploads are temporary and cleaned up after each case; only processed documents are kept.</li>
+      </ul>
+    </section>
+
+    <section class="container cs-section cs-end">
+      <a class="btn primary" href="index.html#projects">← Back to all projects</a>
+      <a class="btn" href="index.html#contact">Get in touch</a>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <p>© <span id="year"></span> Gaurav Kumar Yadav.</p>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    document.getElementById("themeToggle").addEventListener("click", function () {
+      var root = document.documentElement;
+      var current = root.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      var next = current === "dark" ? "light" : "dark";
+      root.dataset.theme = next;
+      try { localStorage.setItem("theme", next); } catch (e) {}
+    });
+  </script>
+</body>
+</html>

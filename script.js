@@ -74,6 +74,11 @@
     p.tech.forEach((t) => ul.appendChild(el("li", "chip", t)));
     card.appendChild(ul);
     const links = el("div", "project-links");
+    if (p.caseStudy) {
+      const cs = el("a", null, "Read case study →");
+      cs.href = p.caseStudy;
+      links.appendChild(cs);
+    }
     if (p.live) links.appendChild(link(p.live, "Live ↗"));
     if (p.code) links.appendChild(link(p.code, "Code ↗"));
     if (links.children.length) card.appendChild(links);

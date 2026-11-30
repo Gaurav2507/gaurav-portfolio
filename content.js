@@ -72,6 +72,7 @@ window.PORTFOLIO = {
       description:
         "An LLM pipeline wired into the claims platform. Documents are uploaded to R2 and preprocessed, then two-stage agents (MCP tools, RAG) return VERIFY / HOLD / REJECT decisions. Audit records are cached in Redis by case ID. AI-rejected cases go to a doctor panel, and doctors' decisions are fed back to the agent as context.",
       tech: ["React", "Redux", "TypeScript", "Node.js", "FastAPI", "Supabase", "Redis", "RAG", "MCP"],
+      caseStudy: "case-study-gen-ai-claims.html",
     },
     {
       name: "Settlemed Mobile Apps",

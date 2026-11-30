@@ -24,6 +24,7 @@
       <nav aria-label="Main">
         <ul class="nav-links">
           <li><a href="#about">About</a></li>
+          <li><a href="#featured">Case study</a></li>
           <li><a href="#skills">Skills</a></li>
           <li><a href="#experience">Experience</a></li>
           <li><a href="#projects">Projects</a></li>
@@ -63,6 +64,24 @@
     <section id="about" class="section container">
       <h3 class="section-title">About</h3>
       <div id="aboutText" class="about"></div>
+    </section>
+
+    <section id="featured" class="section container">
+      <h3 class="section-title">Featured case study</h3>
+      <article class="card featured">
+        <div>
+          <p class="eyebrow">Healthcare · Gen AI</p>
+          <h4>AI-assisted claims assessment, with doctors in the loop</h4>
+          <p>An LLM pipeline that reads a claim's case details and medical documents and recommends VERIFY, HOLD or REJECT, with doctors reviewing every rejection. I built the orchestrator, worked on the prompts, designed the frontend flow and led the 5-person team.</p>
+          <div class="cta"><a class="btn primary" href="case-study-gen-ai-claims.html">Read the case study →</a></div>
+        </div>
+        <ol class="featured-flow" aria-label="Pipeline summary">
+          <li>Upload &amp; preprocess documents</li>
+          <li>Orchestrator gathers case data</li>
+          <li>Two AI agents assess &amp; decide</li>
+          <li>Doctors review rejections</li>
+        </ol>
+      </article>
     </section>
 
     <section id="skills" class="section container">
