@@ -145,3 +145,19 @@ a { color: inherit; }
 .resume-frame iframe { display: block; width: 100%; height: 80vh; min-height: 520px; border: 0; }
 @media (max-width: 640px) { .resume-frame { display: none; } }
 @media (max-width: 720px) { .nav-links li:nth-child(-n+4) { display: none; } }
+
+/* Hero photo */
+.hero-grid { display: flex; flex-direction: column; gap: 28px; }
+.hero-photo { flex: none; }
+.hero-photo img {
+  display: block; width: 128px; height: 128px; border-radius: 50%; object-fit: cover;
+  border: 4px solid var(--surface);
+  box-shadow: 0 0 0 3px var(--accent), var(--shadow);
+}
+@media (min-width: 860px) {
+  .hero-grid { flex-direction: row-reverse; align-items: center; justify-content: space-between; gap: 48px; }
+  .hero-photo img { width: 240px; height: 240px; }
+  .hero-text { min-width: 0; }
+}
+.role { font-size: clamp(1.1rem, 2.6vw, 1.35rem); line-height: 1.4; }
+.stat { justify-content: flex-end; }
