@@ -1,0 +1,101 @@
+(function () {
+  const data = window.PORTFOLIO;
+  const $ = (sel) => document.querySelector(sel);
+  const el = (tag, cls, text) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  };
+
+  // Simple text bindings
+  document.querySelectorAll("[data-bind]").forEach((node) => {
+    const key = node.dataset.bind;
+    if (key === "initials") node.textContent = data.name.charAt(0).toUpperCase();
+    else if (data[key]) node.textContent = data[key];
+    else node.remove();
+  });
+  document.title = `${data.name} — ${data.role}`;
+  $("#year").textContent = new Date().getFullYear();
+
+  if (data.resumeUrl) {
+    const r = $("#resumeBtn");
+    r.href = data.resumeUrl;
+    r.hidden = false;
+  }
+
+  // About
+  data.about.forEach((p) => $("#aboutText").appendChild(el("p", null, p)));
+
+  // Skills
+  Object.entries(data.skills).forEach(([group, items]) => {
+    const card = el("div", "card");
+    card.appendChild(el("h4", null, group));
+    const ul = el("ul", "chips");
+    items.forEach((s) => ul.appendChild(el("li", "chip", s)));
+    card.appendChild(ul);
+    $("#skillsGrid").appendChild(card);
+  });
+
+  // Experience
+  data.experience.forEach((job) => {
+    const li = el("li", "timeline-item");
+    const head = el("div", "timeline-head");
+    head.appendChild(el("h4", null, `${job.title} · ${job.company}`));
+    head.appendChild(el("span", "period", job.period));
+    li.appendChild(head);
+    const ul = el("ul", "points");
+    job.points.forEach((p) => ul.appendChild(el("li", null, p)));
+    li.appendChild(ul);
+    $("#timeline").appendChild(li);
+  });
+
+  // Projects
+  data.projects.forEach((p) => {
+    const card = el("article", "card project");
+    card.appendChild(el("h4", null, p.name));
+    card.appendChild(el("p", null, p.description));
+    const ul = el("ul", "chips");
+    p.tech.forEach((t) => ul.appendChild(el("li", "chip", t)));
+    card.appendChild(ul);
+    const links = el("div", "project-links");
+    if (p.live) links.appendChild(link(p.live, "Live ↗"));
+    if (p.code) links.appendChild(link(p.code, "Code ↗"));
+    if (links.children.length) card.appendChild(links);
+    $("#projectsGrid").appendChild(card);
+  });
+
+  function link(href, text, cls) {
+    const a = el("a", cls || null, text);
+    a.href = href;
+    if (!href.startsWith("mailto:")) {
+      a.target = "_blank";
+      a.rel = "noopener";
+    }
+    return a;
+  }
+
+  // Contact
+  const c = $("#contactLinks");
+  if (data.links.email) c.appendChild(link(`mailto:${data.links.email}`, "Email me", "btn primary"));
+  if (data.links.linkedin) c.appendChild(link(data.links.linkedin, "LinkedIn", "btn"));
+  if (data.links.github) c.appendChild(link(data.links.github, "GitHub", "btn"));
+
+  // Theme toggle
+  $("#themeToggle").addEventListener("click", () => {
+    const root = document.documentElement;
+    const current =
+      root.dataset.theme ||
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    const next = current === "dark" ? "light" : "dark";
+    root.dataset.theme = next;
+    try { localStorage.setItem("theme", next); } catch (e) {}
+  });
+
+  // Reveal sections on scroll
+  const io = new IntersectionObserver(
+    (entries) => entries.forEach((e) => e.isIntersecting && e.target.classList.add("visible")),
+    { threshold: 0.1 }
+  );
+  document.querySelectorAll(".section").forEach((s) => io.observe(s));
+})();
