@@ -24,6 +24,14 @@
     r.hidden = false;
   }
 
+  // Stats
+  (data.stats || []).forEach((st) => {
+    const d = el("div", "stat");
+    d.appendChild(el("dt", null, st.label));
+    d.appendChild(el("dd", null, st.value));
+    $("#stats").appendChild(d);
+  });
+
   // About
   data.about.forEach((p) => $("#aboutText").appendChild(el("p", null, p)));
 
@@ -54,6 +62,7 @@
   data.projects.forEach((p) => {
     const card = el("article", "card project");
     card.appendChild(el("h4", null, p.name));
+    if (p.org) card.appendChild(el("span", "org", p.org));
     card.appendChild(el("p", null, p.description));
     const ul = el("ul", "chips");
     p.tech.forEach((t) => ul.appendChild(el("li", "chip", t)));
@@ -63,6 +72,17 @@
     if (p.code) links.appendChild(link(p.code, "Code ↗"));
     if (links.children.length) card.appendChild(links);
     $("#projectsGrid").appendChild(card);
+  });
+
+  // Education
+  (data.education || []).forEach((e) => {
+    const card = el("div", "card edu");
+    const head = el("div", "timeline-head");
+    head.appendChild(el("h4", null, e.school));
+    head.appendChild(el("span", "period", e.period));
+    card.appendChild(head);
+    card.appendChild(el("p", "muted", e.degree));
+    $("#educationList").appendChild(card);
   });
 
   function link(href, text, cls) {

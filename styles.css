@@ -125,3 +125,14 @@ a { color: inherit; }
 .project-links a:hover { text-decoration: underline; }
 
 .footer { padding: 32px 16px 48px; border-top: 1px solid var(--border); color: var(--muted); font-size: 14px; text-align: center; }
+
+/* Stats */
+.stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 40px; max-width: 720px; }
+@media (min-width: 640px) { .stats { grid-template-columns: repeat(4, 1fr); } }
+.stat { display: flex; flex-direction: column-reverse; padding: 14px 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+.stat dd { font-size: 1.6rem; font-weight: 800; color: var(--accent); line-height: 1.2; }
+.stat dt { font-size: 13px; color: var(--muted); }
+.org { font-size: 13px; color: var(--muted); margin: -8px 0 10px; }
+.muted { color: var(--muted); }
+.edu .timeline-head { margin-bottom: 4px; }
+@media (min-width: 720px) { .projects-grid { grid-template-columns: repeat(2, 1fr); } }

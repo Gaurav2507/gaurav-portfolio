@@ -1,76 +1,105 @@
 // All portfolio content lives here. Edit this file to update the site —
-// no build step needed. Replace every value marked "EDIT" with your own details.
+// no build step needed.
 
 window.PORTFOLIO = {
-  name: "Gaurav",
-  role: "Senior Frontend / Full-Stack Engineer",
-  location: "India", // EDIT
+  name: "Gaurav Kumar Yadav",
+  shortName: "Gaurav",
+  role: "Full-Stack Engineer · React, Next.js, Node.js & Gen AI",
+  location: "India",
   tagline:
-    "I build fast, accessible, well-crafted web products — from pixel-perfect interfaces to the APIs behind them.", // EDIT
+    "I build React and Next.js frontends, Node.js and FastAPI backends on PostgreSQL, and Gen AI workflows that real teams rely on every day.",
   about: [
-    "I'm a frontend-focused full-stack engineer who enjoys turning complex problems into simple, delightful user experiences.", // EDIT
-    "I care about performance, accessibility and clean architecture, and I like mentoring teams and owning features end to end.", // EDIT
+    "I'm a full-stack engineer with 5+ years of experience. I'm currently a founding engineer at Settlemed, a healthcare claims platform used by 20+ hospitals, where I lead a team of 5+ engineers across web, mobile and backend.",
+    "I've designed the platform's database schema and 40+ REST APIs, architected its React/Next.js frontend, led a MySQL-to-PostgreSQL migration, and delivered a Gen AI claims-assessment workflow with human-in-the-loop review by doctors.",
+    "I care about performance, accessibility and clean architecture, and I enjoy mentoring engineers and owning features end to end.",
   ],
-  resumeUrl: "", // EDIT: link to your resume PDF (e.g. "resume.pdf"); leave empty to hide the button
+  resumeUrl: "", // optional: e.g. "resume.pdf" once a resume file is added to the repo
+
+  stats: [
+    { value: "5+", label: "Years building for the web" },
+    { value: "20+", label: "Hospitals on Settlemed" },
+    { value: "100K+", label: "Monthly users on ClearMatch" },
+    { value: "67%", label: "Faster core query" },
+  ],
 
   links: {
-    email: "", // EDIT: e.g. "you@example.com"
+    email: "rgy.cse.25@gmail.com",
     github: "https://github.com/Gaurav2507",
-    linkedin: "", // EDIT: e.g. "https://www.linkedin.com/in/your-handle"
+    linkedin: "", // add your LinkedIn profile URL to show a LinkedIn button
   },
 
   skills: {
-    Frontend: ["React", "Next.js", "TypeScript", "JavaScript", "HTML", "CSS / Tailwind", "Redux"], // EDIT
-    Backend: ["Node.js", "Express", "REST", "GraphQL"], // EDIT
-    "Data & Cloud": ["PostgreSQL", "MongoDB", "AWS", "Docker"], // EDIT
-    Practices: ["Testing (Jest, RTL)", "CI/CD", "Web performance", "Accessibility"], // EDIT
+    Languages: ["JavaScript", "TypeScript", "Python", "SQL"],
+    Frontend: ["React", "Redux", "Next.js", "React Native", "HTML5 / CSS3", "Tailwind CSS", "Accessibility (ARIA, WCAG)", "Lighthouse"],
+    Backend: ["Node.js", "Express", "FastAPI", "REST APIs", "JWT", "RBAC", "Microservices (API gateway)", "Socket.io"],
+    Databases: ["PostgreSQL (Supabase)", "MySQL", "MongoDB", "Redis"],
+    "Cloud & DevOps": ["AWS S3", "Cloudflare R2", "CI/CD", "Firebase", "Razorpay", "Vercel", "Git"],
+    "Gen AI": ["LLM agents", "RAG", "MCP", "Qwen", "OpenAI / Whisper APIs"],
   },
 
-  // EDIT: newest first
   experience: [
     {
-      title: "Senior Frontend Engineer",
-      company: "Company Name",
-      period: "20XX — Present",
+      title: "Software Development Engineer 2",
+      company: "Immabeme Solutions (Settlemed)",
+      period: "Jul 2024 — Present",
       points: [
-        "Led the frontend for a key product, owning architecture and delivery.",
-        "Improved page performance and Core Web Vitals across the app.",
-        "Mentored engineers and set up shared component and review practices.",
+        "Founding engineer on Settlemed, a healthcare claims platform for 20+ hospitals under PMJAY compliance. I lead 5+ engineers: I break down requirements, review PRs, mentor juniors and own CI/CD (auto-deploy to staging and production).",
+        "Designed the relational schema and 40+ REST APIs (Node.js/Express, FastAPI) with JWT auth, OTP MFA and role-based access for hospital, admin and operator roles.",
+        "Cut latency of the core case-details query by 67% by consolidating multi-table fetches into joins and indexing hot columns, serving 1000+ daily users.",
+        "Led the MySQL → Supabase (PostgreSQL) migration to support AI workflows, owning the schema, constraints and data migration.",
+        "Architected the React, Redux, Next.js and TypeScript frontend, built accessible components (ARIA, keyboard navigation, WCAG-aligned) and profiled performance with Lighthouse and React DevTools.",
+        "Built Firebase push notifications for web and mobile, and a real-time case chat on Socket.io for hospital users and the command-centre team.",
+        "Led delivery of a Gen AI claims-assessment workflow and 3 React Native apps for hospital sub-admins.",
       ],
     },
     {
       title: "Software Engineer",
-      company: "Previous Company",
-      period: "20XX — 20XX",
+      company: "Carnation Infotech Pvt. Ltd",
+      period: "Jun 2021 — Jul 2024",
       points: [
-        "Built and shipped customer-facing features with React and Node.js.",
-        "Worked closely with design and product to iterate quickly.",
+        "Owned the frontend of Lending Micra, a crowdfunding platform, and built 30+ backend endpoints for authentication and campaign data, splitting work across 4 peers.",
+        "Built and maintained ClearMatch Medicare, a U.S. Medicare plan-comparison platform with 100K+ monthly users. Cut page load times by 40% and contributed to a 35% lift in organic traffic.",
+        "Architected reusable Prismic.io slices and templates across 15+ page types, cutting new content-page turnaround from 3–4 days to under 1 day. Primary engineering contact for U.S. stakeholders.",
       ],
     },
   ],
 
-  // EDIT: your best 3–6 projects
   projects: [
     {
-      name: "Project One",
-      description: "A short description of what it does and the problem it solves.",
-      tech: ["React", "TypeScript", "Node.js"],
-      live: "",
-      code: "",
+      name: "Settlemed: Gen AI Claims Assessment",
+      org: "Immabeme Solutions",
+      description:
+        "An LLM pipeline wired into the claims platform. Documents are uploaded to R2 and preprocessed, then two-stage agents (MCP tools, RAG) return VERIFY / HOLD / REJECT decisions. Audit records are cached in Redis by case ID. AI-rejected cases go to a doctor panel, and doctors' decisions are fed back to the agent as context.",
+      tech: ["React", "Redux", "TypeScript", "Node.js", "FastAPI", "Supabase", "Redis", "RAG", "MCP"],
     },
     {
-      name: "Project Two",
-      description: "A short description of what it does and the problem it solves.",
-      tech: ["Next.js", "PostgreSQL"],
-      live: "",
-      code: "",
+      name: "Settlemed Mobile Apps",
+      org: "Immabeme Solutions",
+      description:
+        "Led the team building 3 React Native apps for hospital sub-admin workflows. I set up the app architecture, built core features and reviewed the team's code.",
+      tech: ["React Native", "Firebase"],
     },
     {
-      name: "This Portfolio",
-      description: "A fast, dependency-free personal site with light and dark themes.",
-      tech: ["HTML", "CSS", "JavaScript"],
-      live: "",
-      code: "https://github.com/Gaurav2507/gaurav-portfolio",
+      name: "Lending Micra",
+      org: "Carnation Infotech",
+      description:
+        "A crowdfunding platform. I defined the frontend structure and core components, and built authentication and campaign-funding services on PostgreSQL in a microservices architecture behind an API gateway.",
+      tech: ["React", "Redux", "TypeScript", "Node.js", "PostgreSQL", "API gateway"],
+    },
+    {
+      name: "ClearMatch Medicare",
+      org: "Carnation Infotech",
+      description:
+        "A U.S. Medicare plan-comparison platform with 100K+ monthly users: server-side rendered Next.js pages with API layers for plan comparison and enrollment, plus reusable Prismic.io slices shared across page types.",
+      tech: ["Next.js", "Prismic.io", "SSR"],
+    },
+  ],
+
+  education: [
+    {
+      school: "Bundelkhand Institute of Engineering and Technology, Jhansi",
+      degree: "B.Tech, Computer Science & Engineering",
+      period: "Aug 2017 — Jul 2021",
     },
   ],
 };
