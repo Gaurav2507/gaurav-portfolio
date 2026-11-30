@@ -13,7 +13,7 @@ window.PORTFOLIO = {
     "I've designed the platform's database schema and 40+ REST APIs, architected its React/Next.js frontend, led a MySQL-to-PostgreSQL migration, and delivered a Gen AI claims-assessment workflow with human-in-the-loop review by doctors.",
     "I care about performance, accessibility and clean architecture, and I enjoy mentoring engineers and owning features end to end.",
   ],
-  resumeUrl: "", // optional: e.g. "resume.pdf" once a resume file is added to the repo
+  resumeUrl: "Gaurav_Kumar_Yadav_Resume.pdf",
 
   stats: [
     { value: "5+", label: "Years building for the web" },

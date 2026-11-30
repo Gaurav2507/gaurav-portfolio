@@ -22,6 +22,12 @@
     const r = $("#resumeBtn");
     r.href = data.resumeUrl;
     r.hidden = false;
+    $("#resume").hidden = false;
+    $("#resumeDownload").href = data.resumeUrl;
+    $("#resumeOpen").href = data.resumeUrl;
+    $("#resumeViewer").src = data.resumeUrl + "#view=FitH";
+  } else {
+    document.querySelector('a[href="#resume"]').parentElement.remove();
   }
 
   // Stats

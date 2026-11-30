@@ -141,3 +141,7 @@ a { color: inherit; }
 .contact-label { width: 56px; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
 .contact-details a { color: var(--accent); font-weight: 600; font-size: 1.05rem; text-decoration: none; word-break: break-all; }
 .contact-details a:hover { text-decoration: underline; }
+.resume-frame { margin-top: 24px; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: var(--surface); box-shadow: var(--shadow); }
+.resume-frame iframe { display: block; width: 100%; height: 80vh; min-height: 520px; border: 0; }
+@media (max-width: 640px) { .resume-frame { display: none; } }
+@media (max-width: 720px) { .nav-links li:nth-child(-n+4) { display: none; } }
